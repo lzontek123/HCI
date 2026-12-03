@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Human Care Index — system learning prototype" />
+    <title>Human Care Index — Learning Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#dashboard" aria-label="Human Care Index home">
+          <span class="brand-mark"><i></i><i></i><i></i></span>
+          <span>human<br /><b>care index</b></span>
+        </a>
+        <p class="workspace">Riverside University Hospital</p>
+        <nav aria-label="Main navigation">
+          <button class="nav-link active" data-view="dashboard"><span>▦</span> Overview</button>
+          <button class="nav-link" data-view="signals"><span>⌁</span> Signals <em>5</em></button>
+          <button class="nav-link" data-view="cases"><span>◇</span> Learning cases</button>
+          <button class="nav-link" data-view="actions"><span>✓</span> Actions</button>
+          <button class="nav-link" data-view="data"><span>◫</span> Data health</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <button class="help-button" id="principles-button">◎ System principles</button>
+          <div class="profile"><span>LM</span><div><b>Laura Martinez</b><small>Quality & Safety</small></div><button aria-label="Profile menu">•••</button></div>
+        </div>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <div><p class="eyebrow" id="page-eyebrow">SYSTEM LEARNING HUB</p><h1 id="page-title">Good morning, Laura.</h1></div>
+          <div class="top-actions"><button class="period-button">01–31 October 2026 <span>⌄</span></button><button class="primary-button" id="new-case-button">+ New learning case</button></div>
+        </header>
+
+        <section class="page active" id="dashboard">
+          <div class="callout">
+            <div class="callout-icon">✦</div>
+            <div><p class="eyebrow">SYSTEM VIEW</p><h2>One emerging pattern needs attention.</h2><p>Evening ED flow shows a linked change in patient experience, team workload and safety reports.</p></div>
+            <button class="text-button" data-open-case="ED-24">Review signal <span>→</span></button>
+          </div>
+
+          <div class="metric-grid" id="metric-grid"></div>
+
+          <div class="content-grid">
+            <section class="panel signal-panel">
+              <div class="panel-heading"><div><p class="eyebrow">OPEN SIGNALS</p><h2>Where should we learn next?</h2></div><button class="text-button" data-view-target="signals">View all <span>→</span></button></div>
+              <div id="signal-list" class="signal-list"></div>
+            </section>
+            <section class="panel timeline-panel">
+              <div class="panel-heading"><div><p class="eyebrow">ED EVENING FLOW</p><h2>Signals across October</h2></div><span class="legend"><i></i> linked pattern</span></div>
+              <div class="chart-key"><span><i class="orange"></i> Wait time</span><span><i class="blue"></i> Patient feedback</span><span><i class="pink"></i> Safety reports</span></div>
+              <div class="chart" id="chart" aria-label="October trend chart"></div>
+              <div class="chart-axis"><span>01 Oct</span><span>08</span><span>15</span><span>22</span><span>31 Oct</span></div>
+              <p class="chart-note"><b>15–25 Oct</b> · The pattern begins after evening occupancy and staffing pressure increase.</p>
+            </section>
+          </div>
+
+          <section class="panel action-summary"><div><p class="eyebrow">IMPROVEMENT WORK</p><h2>2 actions need an update this week.</h2><p>Learning only matters when teams can see whether changes improve the system.</p></div><button class="secondary-button" data-view-target="actions">Open action tracker</button></section>
+        </section>
+
+        <section class="page" id="signals">
+          <div class="page-intro"><p class="eyebrow">SIGNAL INBOX</p><h2>Patterns requiring human review</h2><p>Signals are prompts for inquiry. They do not establish cause, blame, or clinical risk.</p></div>
+          <div class="filter-row"><button class="filter active">All signals</button><button class="filter">Needs review</button><button class="filter">In progress</button><button class="filter">Resolved</button></div>
+          <div id="signals-board" class="signals-board"></div>
+        </section>
+
+        <section class="page" id="cases">
+          <div class="page-intro"><p class="eyebrow">LEARNING CASES</p><h2>From signal to shared understanding</h2><p>Each case brings evidence, context, actions and follow-up together.</p></div>
+          <div class="case-layout"><div id="case-list" class="case-list"></div><article id="case-detail" class="case-detail"></article></div>
+        </section>
+
+        <section class="page" id="actions">
+          <div class="page-intro"><p class="eyebrow">ACTION TRACKER</p><h2>Make learning visible in practice</h2><p>Owners review whether a change produced the expected system-level effect.</p></div>
+          <div class="panel table-panel"><table><thead><tr><th>Action</th><th>Learning case</th><th>Owner</th><th>Due</th><th>Status</th></tr></thead><tbody id="action-table"></tbody></table></div>
+        </section>
+
+        <section class="page" id="data">
+          <div class="page-intro"><p class="eyebrow">DATA HEALTH</p><h2>Know what informs every signal</h2><p>Demo data is synthetic. A live pilot should use only agreed, minimised data.</p></div>
+          <div id="data-sources" class="data-sources"></div>
+          <section class="panel upload-panel"><div><p class="eyebrow">PILOT-READY INGESTION</p><h2>Add a CSV data source</h2><p>Expected fields are validated in the browser. No file leaves this demo.</p></div><label class="secondary-button upload-label">Choose CSV<input id="csv-upload" type="file" accept=".csv,text/csv" hidden /></label></section>
+          <pre id="upload-result" class="upload-result" aria-live="polite"></pre>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="case-modal"><form method="dialog"><button class="modal-close" aria-label="Close">×</button><p class="eyebrow">NEW LEARNING CASE</p><h2>Create a case from a reviewed signal</h2><label>Working title<input value="Evening ED flow — October pattern" /></label><label>Accountable owner<select><option>Laura Martinez — Quality & Safety</option><option>Chris Wong — ED Operations</option></select></label><label>What should the team learn?<textarea>Understand the contributing conditions behind the linked evening-flow pattern and test an improvement action.</textarea></label><button class="primary-button" value="create">Create learning case</button></form></dialog>
+    <dialog id="principles-modal"><form method="dialog"><button class="modal-close" aria-label="Close">×</button><p class="eyebrow">SYSTEM PRINCIPLES</p><h2>Designed to support learning, not surveillance.</h2><ul><li>Focus on system-level patterns, never individual risk scores.</li><li>Show evidence and data limitations beside every signal.</li><li>Keep human review and accountable ownership in the workflow.</li><li>Use only the minimum data required for the agreed purpose.</li></ul></form></dialog>
+    <script src="app.js"></script>
+  </body>
+</html>
